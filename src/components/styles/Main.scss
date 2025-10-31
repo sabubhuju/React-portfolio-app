@@ -1,0 +1,144 @@
+.main {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f8efef;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, rgba(216, 46, 8, 0.085), rgba(62, 7, 189, 0.126));
+    clip-path: polygon(100% 33%, 0% 100%, 10% 100%);
+  }
+}
+
+.main__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 90vh;
+  padding: 0 5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.main__content {
+  flex: 1;
+}
+
+.text {
+  line-height: 55px;
+
+  p {
+    color: rgb(157, 155, 155);
+    text-transform: uppercase;
+    font-size: 22px;
+  }
+
+  h1 {
+    font-size: 50px;
+    text-transform: uppercase;
+    color: #222;
+  }
+}
+
+.icons {
+  display: flex;
+  margin-top: 1rem;
+
+  .icon {
+    margin-right: 1.4rem;
+    font-size: 35px;
+    cursor: pointer;
+    color: rgb(157, 155, 155);
+    transition: 0.3s ease;
+
+    &:hover {
+      color: red;
+      transform: scale(1.1);
+    }
+  }
+}
+
+.buttons {
+  margin-top: 2rem;
+
+  button {
+    padding: 15px 40px;
+    margin-right: 1rem;
+    background: linear-gradient(25deg, rgba(1, 60, 210, 0.753), rgb(255, 72, 6));
+    color: white;
+    border: 1px solid white;
+    cursor: pointer;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
+
+    &:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(25deg, rgb(255, 72, 6), rgba(1, 60, 210, 0.753));
+    }
+  }
+}
+
+/* --- Image Section --- */
+.main_img {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  img {
+    width: 400px;   /* increased from 320px */
+    height: 400px;  /* same as width → perfect circle */
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(45deg, rgb(216, 26, 8), rgb(62, 7, 189));
+    padding: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+
+/* --- Responsiveness --- */
+@media (max-width: 1000px) {
+  .main__container {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .main_img img {
+    width: 250px;
+  }
+
+  .text {
+    line-height: 35px;
+
+    h1 {
+      font-size: 32px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .buttons button {
+    padding: 10px 25px;
+    font-size: 12px;
+  }
+
+  .icons .icon {
+    font-size: 25px;
+  }
+}
